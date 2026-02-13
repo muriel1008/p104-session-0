@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Proficiency Diagnostic — Tim Tran AI Guide</title>
+    <style>
+        :root {
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-500: #64748b;
+            --slate-400: #94a3b8;
+            --slate-300: #cbd5e1;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+            --blue-600: #2563eb;
+            --blue-500: #3b82f6;
+            --blue-400: #60a5fa;
+            --blue-100: #dbeafe;
+            --green-500: #22c55e;
+            --amber-500: #f59e0b;
+            --red-500: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--slate-50);
+            color: var(--slate-800);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 24px 16px 120px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px 32px;
+            background: linear-gradient(135deg, var(--slate-900), var(--slate-700));
+            color: white;
+            border-radius: 16px;
+            margin-bottom: 32px;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            color: var(--slate-300);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .header .brand {
+            font-size: 0.8rem;
+            color: var(--slate-400);
+            margin-top: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Section headers */
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--slate-900);
+            margin: 40px 0 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .num {
+            background: var(--slate-900);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .section-desc {
+            color: var(--slate-500);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* Question cards */
+        .question-card {
+            background: white;
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .question-card:hover {
+            border-color: var(--slate-300);
+        }
+
+        .question-card.answered {
+            border-color: var(--blue-400);
+            box-shadow: 0 0 0 1px var(--blue-400);
+        }
+
+        .question-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--blue-600);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--slate-900);
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 14px;
+            border: 1px solid var(--slate-200);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+            position: relative;
+        }
+
+        .option:hover {
+            background: var(--slate-50);
+            border-color: var(--slate-300);
+        }
+
+        .option.selected {
+            background: var(--blue-100);
+            border-color: var(--blue-500);
+        }
+
+        .option input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--slate-300);
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 1px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.15s;
+        }
+
+        .option input[type="radio"]:checked {
+            border-color: var(--blue-500);
+            background: var(--blue-500);
+        }
+
+        .option input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .option-text {
+            font-size: 0.9rem;
+            color: var(--slate-700);
+            line-height: 1.4;
+        }
+
+        .option .level-tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--slate-400);
+            margin-left: auto;
+            white-space: nowrap;
+            padding-left: 8px;
+        }
+
+        /* Sticky score panel */
+        .score-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--slate-900);
+            color: white;
+            padding: 16px 20px;
+            z-index: 100;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+        }
+
+        .score-inner {
+            max-width: 760px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .score-number {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .score-number span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--slate-400);
+        }
+
+        .score-bar-container {
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .score-bar {
+            height: 8px;
+            background: var(--slate-700);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue-500), var(--blue-400));
+            border-radius: 4px;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        .score-level {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .score-level-name {
+            color: var(--blue-400);
+        }
+
+        .score-questions {
+            font-size: 0.75rem;
+            color: var(--slate-400);
+        }
+
+        /* Workflow Audit */
+        .workflow-section {
+            margin-top: 48px;
+        }
+
+        .workflow-table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .workflow-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--slate-200);
+            overflow: hidden;
+            min-width: 640px;
+        }
+
+        .workflow-table th {
+            background: var(--slate-800);
+            color: white;
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .workflow-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--slate-100);
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+        .workflow-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .workflow-table input[type="text"] {
+            width: 100%;
+            border: 1px solid var(--slate-200);
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            color: var(--slate-800);
+            transition: border-color 0.15s;
+        }
+
+        .workflow-table input[type="text"]:focus {
+            outline: none;
+            border-color: var(--blue-500);
+            box-shadow: 0 0 0 2px rgba(59,130,246,0.15);
+        }
+
+        .workflow-table select {
+            width: 100%;
+            border: 1px solid var(--slate-200);
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            color: var(--slate-800);
+            background: white;
+            cursor: pointer;
+        }
+
+        .workflow-table select:focus {
+            outline: none;
+            border-color: var(--blue-500);
+        }
+
+        .pain-radio-group {
+            display: flex;
+            gap: 4px;
+        }
+
+        .pain-radio {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--slate-200);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--slate-500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+            position: relative;
+            background: white;
+        }
+
+        .pain-radio::after {
+            content: attr(data-value);
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .pain-radio:hover {
+            border-color: var(--slate-400);
+            background: var(--slate-50);
+        }
+
+        .pain-radio:checked {
+            background: var(--slate-800);
+            border-color: var(--slate-800);
+            color: white;
+        }
+
+        .btn-add-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            margin-top: 12px;
+            background: white;
+            border: 1px dashed var(--slate-300);
+            border-radius: 8px;
+            color: var(--slate-600);
+            font-size: 0.85rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-add-row:hover {
+            border-color: var(--blue-500);
+            color: var(--blue-600);
+            background: var(--blue-100);
+        }
+
+        /* Open question */
+        .open-question {
+            background: white;
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .open-question label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--slate-900);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .open-question textarea {
+            width: 100%;
+            border: 1px solid var(--slate-200);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            color: var(--slate-800);
+            resize: vertical;
+            min-height: 100px;
+            transition: border-color 0.15s;
+        }
+
+        .open-question textarea:focus {
+            outline: none;
+            border-color: var(--blue-500);
+            box-shadow: 0 0 0 2px rgba(59,130,246,0.15);
+        }
+
+        /* Work samples section */
+        .samples-card {
+            background: linear-gradient(135deg, var(--slate-800), var(--slate-700));
+            color: white;
+            border-radius: 12px;
+            padding: 28px;
+            margin-top: 24px;
+        }
+
+        .samples-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+
+        .samples-card p {
+            font-size: 0.9rem;
+            color: var(--slate-300);
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .samples-card ul {
+            padding-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        .samples-card li {
+            font-size: 0.9rem;
+            color: var(--slate-200);
+            margin-bottom: 6px;
+        }
+
+        .samples-note {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            color: var(--slate-300);
+        }
+
+        /* Result card */
+        .result-card {
+            background: white;
+            border: 2px solid var(--slate-200);
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 40px;
+            text-align: center;
+            display: none;
+        }
+
+        .result-card.visible {
+            display: block;
+        }
+
+        .result-card .result-score {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--slate-900);
+            line-height: 1;
+        }
+
+        .result-card .result-score span {
+            font-size: 1.5rem;
+            color: var(--slate-400);
+        }
+
+        .result-card .result-level {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--blue-600);
+            margin: 12px 0 8px;
+        }
+
+        .result-card .result-desc {
+            font-size: 0.95rem;
+            color: var(--slate-600);
+            max-width: 480px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .result-breakdown {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .result-breakdown .dim {
+            background: var(--slate-50);
+            border-radius: 8px;
+            padding: 12px 8px;
+        }
+
+        .result-breakdown .dim-score {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--slate-900);
+        }
+
+        .result-breakdown .dim-label {
+            font-size: 0.7rem;
+            color: var(--slate-500);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        /* Submit button */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 18px 24px;
+            margin-top: 40px;
+            background: linear-gradient(135deg, var(--slate-900), var(--slate-700));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.01em;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(15,23,42,0.25);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-submit.copied {
+            background: var(--green-500);
+        }
+
+        .submit-note {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--slate-500);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 48px;
+            padding: 24px;
+            color: var(--slate-400);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .container {
+                padding: 16px 12px 120px;
+            }
+
+            .header {
+                padding: 28px 16px 24px;
+                border-radius: 12px;
+            }
+
+            .header h1 {
+                font-size: 1.4rem;
+            }
+
+            .question-card {
+                padding: 18px;
+            }
+
+            .score-inner {
+                flex-wrap: wrap;
+            }
+
+            .score-bar-container {
+                max-width: none;
+                order: 3;
+                width: 100%;
+            }
+
+            .result-breakdown {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .option {
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>AI Proficiency Diagnostic</h1>
+        <p>Khảo sát hành vi sử dụng AI — để Tim hiểu bạn đang ở đâu và thiết kế lộ trình phù hợp nhất.</p>
+        <div class="brand">Tim Tran AI Guide</div>
+    </div>
+
+    <!-- Part 1: Scorecard -->
+    <div class="section-title">
+        <span class="num">1</span>
+        AI Proficiency Scorecard
+    </div>
+    <p class="section-desc">Chọn mô tả gần nhất với cách bạn đang dùng AI hiện tại. Không có đáp án đúng/sai — chỉ cần thành thật.</p>
+
+    <div id="scorecard">
+
+        <!-- Q1: Prompting -->
+        <div class="question-card" id="card-q1">
+            <div class="question-label">Câu 1 / 6 — Cách giao tiếp với AI</div>
+            <div class="question-text">Khi cần AI hỗ trợ một việc, bạn thường làm gì?</div>
+            <div class="options">
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q1" value="0">
+                    <span class="option-text">Gõ 1-2 câu ngắn, nhận kết quả, dùng luôn</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q1" value="1">
+                    <span class="option-text">Viết prompt có cấu trúc: giao vai trò, mô tả bối cảnh, chỉ định format đầu ra</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q1" value="2">
+                    <span class="option-text">Có bộ prompt template tái sử dụng — hiểu tại sao prompt hoạt động, không chỉ copy mẫu</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q1" value="3">
+                    <span class="option-text">Đã xây context document toàn diện — AI "hiểu" vai trò, tiêu chuẩn, sở thích của mình xuyên suốt</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q1" value="4">
+                    <span class="option-text">AI tự học từ mỗi tương tác, context được cập nhật và mở rộng tự động</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Q2: Output handling -->
+        <div class="question-card" id="card-q2">
+            <div class="question-label">Câu 2 / 6 — Xử lý kết quả AI</div>
+            <div class="question-text">Sau khi AI trả kết quả, bạn thường làm gì tiếp?</div>
+            <div class="options">
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q2" value="0">
+                    <span class="option-text">Dùng luôn kết quả đầu tiên, không chỉnh sửa hay yêu cầu lại</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q2" value="1">
+                    <span class="option-text">Yêu cầu AI sửa lại 1-2 lần khi chưa đúng ý</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q2" value="2">
+                    <span class="option-text">Kiểm tra bằng QA checklist trước khi gửi — output nghe như mình viết, đồng nghiệp không nhận ra AI</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q2" value="3">
+                    <span class="option-text">Hầu như không cần sửa — chỉ review và approve</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q2" value="4">
+                    <span class="option-text">AI tự kiểm tra và cải thiện output theo tiêu chuẩn đã set, mình chỉ duyệt theo batch</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Q3: Task complexity -->
+        <div class="question-card" id="card-q3">
+            <div class="question-label">Câu 3 / 6 — Độ phức tạp công việc</div>
+            <div class="question-text">Công việc khó nhất mà bạn đã hoàn thành với AI là gì?</div>
+            <div class="options">
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q3" value="0">
+                    <span class="option-text">Hỏi đáp đơn giản: dịch thuật, giải thích khái niệm, brainstorm ý tưởng</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q3" value="1">
+                    <span class="option-text">Công việc lặp lại có format rõ: email hàng tuần, báo cáo, tóm tắt cuộc họp</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q3" value="2">
+                    <span class="option-text">Deliverable hoàn chỉnh: proposal, slide deck, hoặc bài phân tích — xong trong 40 phút thay vì 4-8 tiếng</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q3" value="3">
+                    <span class="option-text">Quy trình nhiều bước (nghiên cứu → soạn → format) + đã build prototype hoặc tool bằng AI</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q3" value="4">
+                    <span class="option-text">Hệ thống AI xử lý end-to-end: email triage, tạo content, scheduling — chạy tự động</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Q4: System & reuse -->
+        <div class="question-card" id="card-q4">
+            <div class="question-label">Câu 4 / 6 — Hệ thống & tái sử dụng</div>
+            <div class="question-text">Mức độ "có hệ thống" trong cách bạn dùng AI?</div>
+            <div class="options">
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q4" value="0">
+                    <span class="option-text">Không lưu gì — mỗi cuộc chat bắt đầu từ zero, AI không nhớ gì về mình</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q4" value="1">
+                    <span class="option-text">Có 1-2 Custom GPTs hoặc Claude Projects cho những task lặp lại</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q4" value="2">
+                    <span class="option-text">Có prompt templates + style guide đã extract từ công việc thực tế, load sẵn trong Projects</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q4" value="3">
+                    <span class="option-text">Có context document toàn diện — AI nhớ vai trò, tiêu chuẩn, preferences xuyên suốt các phiên</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q4" value="4">
+                    <span class="option-text">Context files + automation + tools tạo thành hệ sinh thái liên kết, tự cập nhật</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Q5: Tool connection -->
+        <div class="question-card" id="card-q5">
+            <div class="question-label">Câu 5 / 6 — Kết nối công cụ</div>
+            <div class="question-text">Các tool AI của bạn kết nối với nhau như thế nào?</div>
+            <div class="options">
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q5" value="0">
+                    <span class="option-text">Chỉ dùng 1 tool duy nhất (thường là ChatGPT)</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q5" value="1">
+                    <span class="option-text">Dùng 2-3 tool nhưng mỗi cái tách biệt — copy-paste giữa các tool</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q5" value="2">
+                    <span class="option-text">Chain 2-3 tool trong workflow rõ ràng: output tool này thành input tool kia (VD: Perplexity → Claude → Gamma)</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q5" value="3">
+                    <span class="option-text">Các tool kết nối trong workflow liền mạch + đã build prototype/tool cho công việc cụ thể</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q5" value="4">
+                    <span class="option-text">Hệ thống multi-agent: AI kết nối với notes, calendar, files, email — chạy tự động</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Q6: Building capability -->
+        <div class="question-card" id="card-q6">
+            <div class="question-label">Câu 6 / 6 — Khả năng xây dựng</div>
+            <div class="question-text">Bạn đã tạo ra "sản phẩm" gì từ AI chưa?</div>
+            <div class="options">
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q6" value="0">
+                    <span class="option-text">Chỉ chat — chưa tạo ra sản phẩm hay công cụ nào từ AI</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q6" value="1">
+                    <span class="option-text">Có dùng một số tính năng nâng cao: AI meeting notes, voice dictation, Custom GPTs</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q6" value="2">
+                    <span class="option-text">Có thể mô tả rõ tool mình muốn, viết brief cho developer — nhưng chưa tự build</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q6" value="3">
+                    <span class="option-text">Đã build ít nhất 1 tool hoặc prototype bằng AI (không cần biết code)</span>
+                </label>
+                <label class="option" onclick="selectOption(this)">
+                    <input type="radio" name="q6" value="4">
+                    <span class="option-text">Đã thiết kế agent system hoặc automation — AI tự deploy giải pháp khi cần</span>
+                </label>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Result card -->
+    <div class="result-card" id="result-card">
+        <div class="result-score"><span id="result-total">0</span><span> / 24</span></div>
+        <div class="result-level" id="result-level">—</div>
+        <div class="result-desc" id="result-desc"></div>
+        <div class="result-breakdown" id="result-breakdown"></div>
+    </div>
+
+    <!-- Part 2: Workflow Audit -->
+    <div class="workflow-section">
+        <div class="section-title">
+            <span class="num">2</span>
+            Workflow Audit
+        </div>
+        <p class="section-desc">Liệt kê 5-10 công việc bạn làm thường xuyên nhất. Tim sẽ dùng bảng này để tìm workflow có leverage cao nhất cho bạn.</p>
+
+        <div class="workflow-table-wrapper">
+            <table class="workflow-table" id="workflow-table">
+                <thead>
+                    <tr>
+                        <th style="width: 28%;">Tên công việc</th>
+                        <th style="width: 16%;">Tần suất</th>
+                        <th style="width: 18%;">Thời gian / lần</th>
+                        <th style="width: 18%;">Dùng AI?</th>
+                        <th style="width: 20%;">Muốn AI làm hộ? (1-5)</th>
+                    </tr>
+                </thead>
+                <tbody id="workflow-body">
+                </tbody>
+            </table>
+        </div>
+
+        <button class="btn-add-row" onclick="addWorkflowRow()">+ Thêm dòng</button>
+
+        <!-- Open question -->
+        <div class="open-question">
+            <label>AI luôn làm sai điều gì về công việc của bạn?</label>
+            <textarea placeholder="VD: AI không hiểu tone nội bộ của công ty mình, luôn viết quá formal..."></textarea>
+        </div>
+    </div>
+
+    <!-- Part 3: Work Samples -->
+    <div class="section-title" style="margin-top: 48px;">
+        <span class="num">3</span>
+        Mẫu công việc (Work Samples)
+    </div>
+    <p class="section-desc">Gửi cho Tim 3 ví dụ về công việc tốt nhất của bạn — để Tim tạo Style Guide riêng cho bạn trong Session 1.</p>
+
+    <div class="samples-card">
+        <h3>Cần gửi trước Session 0:</h3>
+        <p>Chọn 3 file/output mà bạn tự hào nhất — thể hiện đúng phong cách làm việc của bạn:</p>
+        <ul>
+            <li>Email quan trọng bạn đã viết tốt</li>
+            <li>Báo cáo, proposal, hoặc bài phân tích</li>
+            <li>Slide deck hoặc tài liệu trình bày</li>
+            <li>Bất kỳ output nào đại diện cho "tiêu chuẩn" của bạn</li>
+        </ul>
+        <div class="samples-note">
+            📎 Gửi qua Zalo hoặc email cho Tim. Định dạng: PDF, Word, Google Docs link, hoặc screenshot đều được.
+        </div>
+    </div>
+
+    <!-- Submit -->
+    <button class="btn-submit" id="btn-submit" onclick="copyResults()">
+        Sao chép kết quả để gửi Tim
+    </button>
+    <p class="submit-note">Bấm nút → dán vào Zalo gửi cho Tim</p>
+
+    <!-- Footer -->
+    <div class="footer">
+        AI Proficiency Diagnostic &copy; 2026 Tim Tran AI Guide<br>
+        Dựa trên 5 Levels of AI Proficiency Framework
+    </div>
+
+</div>
+
+<!-- Sticky Score Panel -->
+<div class="score-panel" id="score-panel">
+    <div class="score-inner">
+        <div>
+            <div class="score-number" id="score-display">0<span> / 24</span></div>
+        </div>
+        <div>
+            <div class="score-level">
+                <span class="score-level-name" id="level-display">Chưa trả lời</span>
+            </div>
+            <div class="score-questions" id="progress-display">0 / 6 câu</div>
+        </div>
+        <div class="score-bar-container">
+            <div class="score-bar">
+                <div class="score-bar-fill" id="score-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Score bands
+    const BANDS = [
+        { min: 0, max: 4, level: 'Level 1 — Ask', desc: 'Bạn đang dùng AI cho những việc đơn giản. Tiềm năng còn rất lớn — chương trình sẽ giúp bạn unlock nhanh nhất.' },
+        { min: 5, max: 9, level: 'Level 2 — Instruct', desc: 'Bạn biết cách giao việc cho AI nhưng chưa có hệ thống. Đây là điểm xuất phát lý tưởng cho coaching — bạn sẽ tiến rất nhanh.' },
+        { min: 10, max: 14, level: 'Level 3 — Systematize', desc: 'Bạn đã có hệ thống — nhưng vẫn bị giới hạn ở text. Coaching sẽ mở khóa khả năng build và tự động hóa.' },
+        { min: 15, max: 19, level: 'Level 4 — Build', desc: 'Bạn đã biết build với AI. Thử thách tiếp theo: scale — từ làm 1 việc tốt sang xây hệ thống chạy tự động.' },
+        { min: 20, max: 24, level: 'Level 5 — Productize', desc: 'Bạn đang ở mức cao nhất. Coaching sẽ focus vào agent design và tối ưu hệ thống hiện tại.' },
+    ];
+
+    const DIM_LABELS = ['Giao tiếp', 'Xử lý output', 'Độ phức tạp', 'Hệ thống', 'Kết nối tool', 'Xây dựng'];
+
+    let answers = {};
+
+    function selectOption(label) {
+        const radio = label.querySelector('input[type="radio"]');
+        radio.checked = true;
+        const name = radio.name;
+        const value = parseInt(radio.value);
+
+        // Update visual state
+        const card = label.closest('.question-card');
+        card.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+        label.classList.add('selected');
+        card.classList.add('answered');
+
+        answers[name] = value;
+        updateScore();
+    }
+
+    function updateScore() {
+        const keys = Object.keys(answers);
+        const total = keys.reduce((sum, k) => sum + answers[k], 0);
+        const count = keys.length;
+
+        // Update sticky panel
+        document.getElementById('score-display').innerHTML = total + '<span> / 24</span>';
+        document.getElementById('progress-display').textContent = count + ' / 6 câu';
+        document.getElementById('score-bar-fill').style.width = (total / 24 * 100) + '%';
+
+        // Update level
+        const band = BANDS.find(b => total >= b.min && total <= b.max) || BANDS[0];
+        document.getElementById('level-display').textContent = count === 0 ? 'Chưa trả lời' : band.level;
+
+        // Show result card when all answered
+        const resultCard = document.getElementById('result-card');
+        if (count === 6) {
+            resultCard.classList.add('visible');
+            document.getElementById('result-total').textContent = total;
+            document.getElementById('result-level').textContent = band.level;
+            document.getElementById('result-desc').textContent = band.desc;
+
+            // Build breakdown
+            let breakdownHTML = '';
+            for (let i = 1; i <= 6; i++) {
+                const val = answers['q' + i] !== undefined ? answers['q' + i] : 0;
+                breakdownHTML += `<div class="dim"><div class="dim-score">${val}</div><div class="dim-label">${DIM_LABELS[i-1]}</div></div>`;
+            }
+            document.getElementById('result-breakdown').innerHTML = breakdownHTML;
+        } else {
+            resultCard.classList.remove('visible');
+        }
+    }
+
+    // Workflow Audit
+    let rowCount = 0;
+
+    function addWorkflowRow() {
+        rowCount++;
+        const tbody = document.getElementById('workflow-body');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><input type="text" placeholder="VD: Viết báo cáo tuần"></td>
+            <td>
+                <select>
+                    <option value="">Chọn...</option>
+                    <option value="daily">Hàng ngày</option>
+                    <option value="weekly">Hàng tuần</option>
+                    <option value="monthly">Hàng tháng</option>
+                </select>
+            </td>
+            <td>
+                <select>
+                    <option value="">Chọn...</option>
+                    <option value="<15">&lt; 15 phút</option>
+                    <option value="15-30">15-30 phút</option>
+                    <option value="30-60">30-60 phút</option>
+                    <option value="1-2h">1-2 giờ</option>
+                    <option value="2h+">2 giờ +</option>
+                </select>
+            </td>
+            <td>
+                <select>
+                    <option value="">Chọn...</option>
+                    <option value="none">Không dùng</option>
+                    <option value="sometimes">Thỉnh thoảng</option>
+                    <option value="always">Luôn luôn</option>
+                </select>
+            </td>
+            <td>
+                <div class="pain-radio-group">
+                    <input type="radio" class="pain-radio" name="pain-${rowCount}" value="1" data-value="1">
+                    <input type="radio" class="pain-radio" name="pain-${rowCount}" value="2" data-value="2">
+                    <input type="radio" class="pain-radio" name="pain-${rowCount}" value="3" data-value="3">
+                    <input type="radio" class="pain-radio" name="pain-${rowCount}" value="4" data-value="4">
+                    <input type="radio" class="pain-radio" name="pain-${rowCount}" value="5" data-value="5">
+                </div>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    }
+
+    // Init with 5 empty rows
+    for (let i = 0; i < 5; i++) {
+        addWorkflowRow();
+    }
+
+    // Copy results to clipboard
+    function copyResults() {
+        const qLabels = [
+            'Cách giao tiếp với AI',
+            'Xử lý kết quả AI',
+            'Độ phức tạp công việc',
+            'Hệ thống & tái sử dụng',
+            'Kết nối công cụ',
+            'Khả năng xây dựng'
+        ];
+
+        // Scorecard
+        let text = '=== AI PROFICIENCY DIAGNOSTIC ===\n\n';
+        let total = 0;
+        let answered = 0;
+        for (let i = 1; i <= 6; i++) {
+            const val = answers['q' + i];
+            if (val !== undefined) {
+                text += qLabels[i-1] + ': ' + val + '/4\n';
+                total += val;
+                answered++;
+            }
+        }
+
+        if (answered < 6) {
+            alert('Bạn chưa trả lời hết 6 câu Scorecard.');
+            return;
+        }
+
+        const band = BANDS.find(b => total >= b.min && total <= b.max);
+        text += '\nTổng: ' + total + '/24 → ' + band.level + '\n';
+
+        // Workflow audit
+        text += '\n=== WORKFLOW AUDIT ===\n\n';
+        const rows = document.querySelectorAll('#workflow-body tr');
+        let hasWorkflow = false;
+        rows.forEach((row, idx) => {
+            const taskName = row.querySelector('input[type="text"]').value.trim();
+            if (!taskName) return;
+            hasWorkflow = true;
+            const selects = row.querySelectorAll('select');
+            const freq = selects[0].value || '—';
+            const time = selects[1].value || '—';
+            const ai = selects[2].value || '—';
+            const pain = row.querySelector('.pain-radio:checked');
+            const painVal = pain ? pain.value : '—';
+            text += (idx + 1) + '. ' + taskName + '\n';
+            text += '   Tần suất: ' + freq + ' | Thời gian: ' + time + ' | Dùng AI: ' + ai + ' | Muốn AI làm hộ: ' + painVal + '/5\n';
+        });
+
+        if (!hasWorkflow) {
+            text += '(Chưa điền)\n';
+        }
+
+        // Open question
+        const openQ = document.querySelector('.open-question textarea').value.trim();
+        text += '\n=== AI LUÔN LÀM SAI ĐIỀU GÌ? ===\n';
+        text += openQ || '(Chưa điền)';
+        text += '\n';
+
+        navigator.clipboard.writeText(text).then(() => {
+            const btn = document.getElementById('btn-submit');
+            btn.textContent = 'Đã sao chép! Dán vào Zalo gửi Tim nhé';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.textContent = 'Sao chép kết quả để gửi Tim';
+                btn.classList.remove('copied');
+            }, 3000);
+        }).catch(() => {
+            // Fallback for older browsers
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            const btn = document.getElementById('btn-submit');
+            btn.textContent = 'Đã sao chép! Dán vào Zalo gửi Tim nhé';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.textContent = 'Sao chép kết quả để gửi Tim';
+                btn.classList.remove('copied');
+            }, 3000);
+        });
+    }
+</script>
+
+</body>
+</html>
